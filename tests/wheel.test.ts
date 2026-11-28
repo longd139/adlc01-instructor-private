@@ -1,0 +1,10 @@
+import {it,expect} from 'vitest';
+import {pick,normalize,restore,flawedPick,type State} from '../wheel/state';
+const state:State={groups:[{id:'a',name:' A '},{id:'b',name:'B'}],chosen:[]};
+it('B empty: không winner',()=>expect(pick({groups:[],chosen:[]})).toBeNull());
+it('B one: chọn đúng nhóm duy nhất',()=>expect(pick({groups:[{id:'a',name:'A'}],chosen:[]},()=>0.99)?.id).toBe('a'));
+it('B trim/duplicate: giữ ID đầu tiên',()=>expect(normalize([...state.groups,{id:'c',name:'a'},{id:'d',name:' '}])).toEqual([{id:'a',name:'A'},{id:'b',name:'B'}]));
+it('B exhausted: không chọn lại',()=>expect(pick({...state,chosen:['a','b']})).toBeNull());
+it('B reload: state/persistence giữ ID/lịch sử',()=>{const s={...state,chosen:['a']};expect(pick(restore(JSON.stringify(s)),()=>0)?.id).toBe('b');});
+it('B boundary RNG và parse storage an toàn',()=>{expect(pick(state,()=>0)?.id).toBe('a');expect(pick(state,()=>0.999)?.id).toBe('b');expect(()=>pick(state,()=>1)).toThrow();expect(restore('broken').groups).toHaveLength(5);});
+it('A scripted: minh chứng lỗi chọn lại do fixture GV, không gọi là AI output',()=>expect(flawedPick({...state,chosen:['a','b']})?.id).toBe('a'));

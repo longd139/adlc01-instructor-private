@@ -1,0 +1,7 @@
+export type G={id:string;name:string};
+export type State={groups:G[];chosen:string[]};
+export function normalize(groups:G[]):G[]{const names=new Set<string>();return groups.flatMap(g=>{const name=g.name.trim(),key=name.toLocaleLowerCase('vi');if(!name||names.has(key))return [];names.add(key);return [{id:g.id,name}];});}
+export function pick(state:State,random= Math.random):G|null{const available=normalize(state.groups).filter(g=>!state.chosen.includes(g.id));if(!available.length)return null;const r=random();if(!Number.isFinite(r)||r<0||r>=1)throw new Error('random must be [0,1)');return available[Math.floor(r*available.length)];}
+export function restore(raw:string|null):State{try{const o=JSON.parse(raw??'null');if(!o||!Array.isArray(o.groups)||!Array.isArray(o.chosen)||!o.groups.every((g:unknown)=>g&&typeof g==='object'&&typeof(g as G).id==='string'&&typeof(g as G).name==='string')||!o.chosen.every((s:unknown)=>typeof s==='string'))throw new Error('invalid');const ids=new Set(o.groups.map((g:G)=>g.id));if(ids.size!==o.groups.length)throw new Error('duplicate id');return {groups:normalize(o.groups),chosen:[...new Set<string>(o.chosen)]};}catch{return {groups:Array.from({length:5},(_,i)=>({id:`group-${i+1}`,name:`Nhóm ${i+1}`})),chosen:[]};}}
+// A là fixture lỗi do GV chủ ý viết, KHÔNG phải output AI đã ghi hình.
+export function flawedPick(state:State):G|null{return state.groups[0]??null;}

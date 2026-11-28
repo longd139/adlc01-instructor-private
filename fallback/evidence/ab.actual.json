@@ -1,0 +1,41 @@
+{
+  "createdAt": "2026-11-28T18:19:08.494Z",
+  "source": "GV scripted fixtures; not model outputs; not a causal AI experiment",
+  "records": [
+    {
+      "case_id": "empty",
+      "expected": "null",
+      "A_observed": "null",
+      "B_observed": "null",
+      "mode": "scripted-fixture-no-AI"
+    },
+    {
+      "case_id": "one",
+      "expected": "a",
+      "A_observed": "a",
+      "B_observed": "a",
+      "mode": "scripted-fixture-no-AI"
+    },
+    {
+      "case_id": "duplicates",
+      "expected": "A",
+      "A_observed": " A |a",
+      "B_observed": "A",
+      "mode": "scripted-fixture-no-AI"
+    },
+    {
+      "case_id": "exhausted",
+      "expected": "null",
+      "A_observed": "a",
+      "B_observed": "null",
+      "mode": "scripted-fixture-no-AI"
+    },
+    {
+      "case_id": "reload",
+      "expected": "b",
+      "A_observed": "a",
+      "B_observed": "b",
+      "mode": "scripted-fixture-no-AI"
+    }
+  ]
+}
