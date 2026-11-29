@@ -13,3 +13,7 @@ Demo red→fix→green trên sandbox riêng: bỏ owner check hoặc sửa overl
 Chọn host/volume đã được đơn vị cấp; APP_ORIGIN HTTPS, DB_PATH volume, secure cookie và trust proxy đúng. Health không đủ: thiết bị khác login/create/reload/cancel; restart vẫn dữ liệu. Incident chỉ staging, rollback artifact không đổi schema.
 ## Báo cáo và gợi ý
 Lab1: 10 chuẩn bị +25 gallery +5 exit. Lab2:20 đầu+20 cuối. Lab3–5:10 chuẩn bị+25 trình bày+5 exit. Ghi V1 trước gợi ý; 3 cấp: câu hỏi→ví dụ đối chiếu→template/checkpoint; nhóm đúng làm stretch cùng LO, không bắt tạo lỗi.
+
+
+## Bản điều phối sinh viên hiện hành
+Áp dụng docs/student-ready-delivery.md: preflight trước lớp, Lab 4 chia 40/30/25/20; Lab 5 chia 45/30/20/20, một evidence index và hạn pending 07/12/2026 17:00. Giữ lịch 45 theory/30 demo/115 lab và rubric; repo reference tạm public theo người phụ trách.

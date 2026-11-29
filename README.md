@@ -1,5 +1,5 @@
 # Kit riêng GV/TA — không push cùng repo SV
-Repo GV/TA: https://github.com/longd139/adlc01-instructor-private (private). Clone hai repo vào cùng thư mục cha:
+Repo GV/TA: https://github.com/longd139/adlc01-instructor-private (tạm public theo quyết định người phụ trách; tên repo không phản ánh quyền hiện tại). Clone hai repo vào cùng thư mục cha:
 ```text
 git clone https://github.com/longd139/adlc01-classroom.git
 git clone https://github.com/longd139/adlc01-instructor-private.git
